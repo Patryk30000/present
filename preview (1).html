@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Present Reveal</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: Arial;
+    background: #f2f2f2;
+  }
+
+  h1 {
+    margin-bottom: 20px;
+  }
+
+  #present {
+    width: 250px;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.5s ease;
+  }
+
+  #present:hover {
+    transform: scale(1.08);
+  }
+
+  #meme {
+    width: 500px;
+    max-width: 90vw;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    display: none;
+  }
+
+  #meme.show {
+    opacity: 1;
+    transform: scale(1);
+  }
+</style>
+</head>
+
+<body>
+
+<h1>Click this present to see something!</h1>
+
+<img id="present"
+     src="https://static.vecteezy.com/system/resources/previews/017/335/588/original/open-gift-box-icon-flat-happy-present-vector.jpg">
+
+<img id="meme"
+     src="https://i.imgflip.com/2ezk45.jpg">
+
+<script>
+const present = document.getElementById("present");
+const meme = document.getElementById("meme");
+
+present.onclick = () => {
+  present.style.opacity = "0";
+
+  setTimeout(() => {
+    present.style.display = "none";
+    meme.style.display = "block";
+
+    // trigger animation
+    setTimeout(() => meme.classList.add("show"), 50);
+  }, 500);
+};
+</script>
+
+</body>
+</html>
